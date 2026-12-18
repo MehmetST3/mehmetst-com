@@ -78,6 +78,8 @@ button { font: inherit; letter-spacing: inherit; background: none; padding: 0; b
     mask-image: radial-gradient(circle at var(--origin), transparent var(--wave), black calc(var(--wave) + 36px));
     mix-blend-mode: normal;
   }
+  .changing-sky::view-transition-group(root) { animation: none; }
+  .changing-sky :is(a, button, .entry, .ground span) { transition: none; }
   .theme:active { transform: scale(.94); }
 }
 .toggle-group-item { width: 44px; height: 44px; font-size: 15px; }
@@ -416,11 +418,15 @@ li { padding: 24px 0; border-top: 1px solid var(--rule); }
 .activity-key { margin-top: 16px; font-variant-numeric: tabular-nums; }
 .activity-key span { gap: 5px; }
 .activity-key i { width: 12px; height: 12px; background: var(--cell); border-radius: 3px; }
-.activity summary { cursor: pointer; padding-block: 12px; font-size: 14px; width: fit-content; }
-.days { max-height: 250px; overflow: auto; margin-top: 12px; }
-.days table { width: 100%; border-collapse: collapse; }
-.days th, .days td { text-align: left; padding: 8px; border-bottom: 1px solid var(--rule); }
-.days td { text-align: right; }
+.activity-key { justify-content: flex-end; }
+.calendar-frame { position: relative; }
+.calendar:focus:not(:focus-visible) { outline: none; }
+.day-tip {
+  position: absolute; pointer-events: none; white-space: nowrap; translate: -50% calc(-100% - 9px);
+  background: var(--ink); color: var(--paper); border-radius: 9px; padding: 7px 12px;
+  font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 18px #0002;
+}
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .activity { view-timeline: --activity block; }
@@ -428,12 +434,11 @@ li { padding: 24px 0; border-top: 1px solid var(--rule); }
   }
   .calendar rect, .activity a span, .entry button, .art-frame button svg { transition: transform 300ms var(--ease); }
   .calendar [data-current='true'] { transform: scale(1.13); }
-  .days { animation: rise 280ms var(--ease); }
+  .day-tip { animation: emerge 140ms ease; }
   @media (hover: hover) {
     .entry button:hover { transform: translateX(6px); }
     .activity a:hover span:last-child { transform: translate(3px,-3px); }
     .art-frame button:hover svg { transform: rotate(180deg); }
-    .activity summary:hover { color: var(--red); }
   }
 }
 @keyframes unfurl-calendar { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }

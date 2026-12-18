@@ -2,7 +2,7 @@
 
 Dil geçişinde metinler seçilen dilin yönüne göre hareket eder. Tema ve dil değişirken manzara sabit kalır; geçiş bitince imleci yeniden takip eder.
 
-GitHub kartı, herkese açık profil takviminin tarihli bir kopyasıdır; katkılar yalnızca commit değildir. `gh` oturumu açıkken `node scripts/github-activity.mjs` ile `src/activity.json` dosyasını yenileyip tekrar derleyin. Tarayıcıya kimlik bilgisi veya depo ayrıntısı gitmez.
+GitHub kartı, herkese açık profil takviminin tarihli bir kopyasıdır; katkılar yalnızca commit değildir. Bir günün üzerine gelerek, dokunarak veya ok tuşlarıyla tarih ve katkı sayısını görebilirsiniz. `gh` oturumu açıkken `node scripts/github-activity.mjs` ile `src/activity.json` dosyasını yenileyip tekrar derleyin. Tarayıcıya kimlik bilgisi veya depo ayrıntısı gitmez.
 
 Proje detayında “Görseli değiştir” ile iki illüstrasyon arasında geçiş yapılır. `afterwind.webp` Hakkımda için üretilen temsili sahnedir. Kaydırma animasyonları desteklenmeyen tarayıcılarda içerik statik okunabilir.
 

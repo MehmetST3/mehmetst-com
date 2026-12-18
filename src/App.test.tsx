@@ -84,6 +84,17 @@ describe('localized portfolio application', () => {
     expect(select).toHaveAttribute('aria-pressed', 'true')
   })
 
+  it('shows contribution details only at the inspected square', () => {
+    renderAt('/tr')
+    const chart = screen.getByRole('slider')
+    expect(document.querySelector('#github details')).toBeNull()
+    expect(screen.queryByRole('tooltip')).toBeNull()
+    fireEvent.pointerOver(chart.querySelector('rect')!)
+    expect(screen.getByRole('tooltip')).toHaveTextContent(chart.getAttribute('aria-valuetext')!)
+    fireEvent.keyDown(chart, { key: 'Escape' })
+    expect(screen.queryByRole('tooltip')).toBeNull()
+  })
+
   it('switches between the default night sky and daylight', async () => {
     renderAt('/tr')
     const toggle = screen.getByRole('button', { name: 'Koyu tema' })
