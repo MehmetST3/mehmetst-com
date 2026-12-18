@@ -1,19 +1,26 @@
-# Mehmet Tüysüz
+<p align="center">
+  <a href="https://mehmetst-com.vercel.app/tr"><img src="docs/wind-cover.webp" width="1200" alt="Wind / Night: Gece manzarasında rüzgârla savrulan kırmızı kumaş"></a>
+</p>
 
-Dil geçişinde metinler seçilen dilin yönüne göre hareket eder. Tema ve dil değişirken manzara sabit kalır; geçiş bitince imleci yeniden takip eder.
+<h1 align="center">Mehmet Tüysüz · Wind / Night</h1>
 
-GitHub kartı, herkese açık profil takviminin tarihli bir kopyasıdır; katkılar yalnızca commit değildir. Bir günün üzerine gelerek, dokunarak veya ok tuşlarıyla tarih ve katkı sayısını görebilirsiniz. `gh` oturumu açıkken `node scripts/github-activity.mjs` ile `src/activity.json` dosyasını yenileyip tekrar derleyin. Tarayıcıya kimlik bilgisi veya depo ayrıntısı gitmez.
+<p align="center">Ses, görüntü ve yapay zekâ sistemleri üzerine kişisel portfolyom.</p>
+<p align="center"><a href="https://mehmetst-com.vercel.app/tr"><strong>Canlı site ↗</strong></a> · <a href="https://mehmetst-com.vercel.app/en">English ↗</a> · <a href="https://mehmetst-com.vercel.app/tr#github">GitHub aktivitesi ↗</a></p>
 
-Proje detayında “Görseli değiştir” ile iki illüstrasyon arasında geçiş yapılır. `afterwind.webp` Hakkımda için üretilen temsili sahnedir. Kaydırma animasyonları desteklenmeyen tarayıcılarda içerik statik okunabilir.
+## Seçili projeler
 
-Bilgisayarla görme, LLM çalışmaları ve agentic yazılım sistemleri üzerine projelerimi paylaştığım kişisel portfolyo sitesi.
-
-**Canlı site:** https://mehmetst-com.vercel.app
+| | Proje | Odak |
+| --- | --- | --- |
+| 01 | [XTTS-v2 fine-tuning](https://mehmetst-com.vercel.app/tr/projeler/xtts-v2-fine-tuning) | Ses modeli eğitimi ve inference |
+| 02 | [Gerçek zamanlı yüz takibi](https://mehmetst-com.vercel.app/tr/projeler/gercek-zamanli-yuz-takibi) | Çoklu kare üzerinden yüz tanıma ve takip |
+| 03 | [Ses tanıma ve transkripsiyon](https://mehmetst-com.vercel.app/tr/projeler/ses-tanima-transkripsiyon) | Konuşmayı metne dönüştürme |
+| 04 | [Görüntü sınıflandırma](https://mehmetst-com.vercel.app/tr/projeler/cinsiyet-siniflandirma-modeli) | CNN tabanlı sınıflandırma deneyi |
 
 ## Öne çıkanlar
 
 - Türkçe ve İngilizce yerelleştirilmiş rotalar ve içerikler
 - Ana sayfada erişilebilir modal, paylaşılabilir bağlantılarda doğrudan proje detay görünümü
+- Açık proje panelinde dil yerinde değişir; seçili görsel ve panel korunur.
 - Canonical, hreflang, Open Graph, sitemap, robots ve 404 için statik SEO çıktıları
 - Hareket azaltma tercihine uyumlu katmanlı afiş, klavyeyle seçilebilen proje dizini ve proje detayları
 - Gece teması varsayılandır. Üst menüden gündüze geçilebilir; tercih `wind-theme` anahtarıyla tarayıcıda saklanır. `night*` dosyaları afişin gece için renklendirilmiş sürümleridir.
@@ -56,4 +63,7 @@ npm run dev
 ## Dağıtım
 
 Vercel, üretim derlemesindeki `dist/` dizinini sunar. Farklı bir canonical origin kullanmak için derleme sırasında isteğe bağlı `VITE_SITE_URL` ortam değişkeni tanımlanabilir.
-- Proje başlıkları görsel ve özeti birlikte açar. Sistem hareketi azaltmayı tercih ediyorsa kaydırma efektleri ve geçişler devre dışı kalır.
+
+## GitHub takvimi
+
+Kart, herkese açık GitHub katkı takviminin tarihli bir kopyasını gösterir; katkılar yalnızca commit değildir. Tarih ve katkı sayısını görmek için bir günün üzerine gelin, dokunun veya ok tuşlarını kullanın. Veriyi yenilemek için `gh` oturumu açıkken `node scripts/github-activity.mjs` çalıştırıp siteyi tekrar derleyin.
