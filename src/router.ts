@@ -338,7 +338,10 @@ export function switchLocale(targetLocale: Locale, location: AppLocation) {
     targetPath = `/${targetLocale}/${targetLocale === 'tr' ? 'bulunamadi' : 'not-found'}`
   }
 
-  runLocaleTransition(targetLocale, () => navigate(targetPath, { state: targetState, replace: true, scroll: 'preserve' }))
+  const update = () => navigate(targetPath, { state: targetState, replace: true, scroll: 'preserve' })
+  // The open sheet must stay live; snapshotting its translated content makes it flash on locale changes.
+  if (modalState) update()
+  else runLocaleTransition(targetLocale, update)
 }
 
 export function analyticsDescriptor(route: ParsedRoute): Readonly<{ route: string; path: string }> {

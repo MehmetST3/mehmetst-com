@@ -332,6 +332,23 @@ describe('localized portfolio application', () => {
     await waitFor(() => expect(document.getElementById('project-trigger-face-tracking-media')).toHaveFocus())
   })
 
+  it('translates the open project in place without starting a page transition', async () => {
+    const { user } = await openFaceModal()
+    const dialog = screen.getByRole('dialog')
+    const startViewTransition = vi.fn((update: () => void) => {
+      update()
+      return { finished: Promise.resolve() }
+    })
+    Object.defineProperty(document, 'startViewTransition', { configurable: true, value: startViewTransition })
+    await user.click(within(dialog).getByRole('button', { name: 'Görseli değiştir' }))
+    await user.click(within(dialog).getByRole('radio', { name: 'English' }))
+    expect(screen.getByRole('dialog')).toBe(dialog)
+    expect(within(dialog).getByRole('heading', { name: 'Real-time face recognition and tracking' })).toBeVisible()
+    expect(within(dialog).getByRole('button', { pressed: true })).toBeVisible()
+    expect(startViewTransition).not.toHaveBeenCalled()
+    expect(document.documentElement).not.toHaveClass('locale-transitioning')
+  })
+
   it('commits the English DOM inside one View Transition callback', () => {
     let callbackText = ''
     const startViewTransition = vi.fn((callback: () => void) => {
