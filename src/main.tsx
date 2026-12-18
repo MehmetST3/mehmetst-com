@@ -1,12 +1,21 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { App } from './App'
+import { readLocation } from './router'
 import './styles.css'
 
 document.documentElement.classList.add('js')
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!
+const initialLocation = readLocation()
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <App initialLocation={initialLocation} />
+  </StrictMode>
 )
+
+if (root.childElementCount > 0 && initialLocation.route.kind === 'home') {
+  hydrateRoot(root, app)
+} else {
+  createRoot(root).render(app)
+}

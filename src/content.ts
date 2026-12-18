@@ -2,10 +2,22 @@ import { PROJECT_IDS } from './route-manifest'
 import type { Locale, LocaleContent, LocalizedCaseStudy, ProjectId, ProjectMedia } from './types'
 
 export const sharedProjectMedia = {
-  'xtts-fine-tuning': { base: 'xtts-signal', width: 1440, height: 960 },
-  'face-tracking': { base: 'vision-tracking', width: 1440, height: 960 },
-  'speech-transcription': { base: 'speech-transcription', width: 1440, height: 960 },
-  'gender-classification': { base: 'gender-classifier', width: 1440, height: 960 },
+  'xtts-fine-tuning': {
+    base: 'xtts-signal', width: 1440, height: 960,
+    plate: { src: '/images/plate-0.webp', width: 756, height: 500 },
+  },
+  'face-tracking': {
+    base: 'vision-tracking', width: 1440, height: 960,
+    plate: { src: '/images/plate-1.webp', width: 756, height: 500 },
+  },
+  'speech-transcription': {
+    base: 'speech-transcription', width: 1440, height: 960,
+    plate: { src: '/images/plate-2.webp', width: 756, height: 500 },
+  },
+  'gender-classification': {
+    base: 'gender-classifier', width: 1440, height: 960,
+    plate: { src: '/images/plate-3.webp', width: 756, height: 500 },
+  },
 } as const satisfies Record<ProjectId, ProjectMedia>
 
 export const localeContent = {
@@ -27,6 +39,7 @@ export const localeContent = {
       mainNav: 'Ana menü',
       homeLink: 'Mehmet Tüysüz ana sayfa',
       languageGroup: 'Dil seçimi',
+      darkTheme: 'Koyu tema',
       openProject: (title) => `${title} detayını aç`,
       ongoingList: 'Devam eden çalışmalar listesi',
       expertiseList: 'Çalışma alanları',
@@ -34,26 +47,24 @@ export const localeContent = {
     nav: { about: 'Hakkımda', projects: 'Projeler', contact: 'İletişim' },
     hero: {
       title: 'Mehmet Tüysüz',
-      intro: 'Yapay zekâ, gerçek zamanlı algı ve özel donanım arasında çalışan sistemler geliştiriyorum.',
-      projectsCta: 'Projeler',
+      intro: 'Sesi ve görüntüyü anlamlandıran yapay zekâ modelleri geliştiriyorum.',
+      projectsCta: 'Projeleri gör',
     },
     about: {
       title: 'Hakkımda',
       intro: [
-        'Adım Mehmet. 18 yaşındayım; liseyi yeni bitirdim ve üniversite sınavına hazırlanıyorum. Yaklaşık dört yıldır merak ettiğim fikirleri kendi kendime öğrenerek projelere dönüştürüyorum.',
-        'Computer Vision, LLM fine-tuning, inference ve model optimizasyonu üzerine çalıştım. MCP tabanlı araçları ve agentic coding akışlarını bir araya getiriyorum. Kodun her satırını tek başıma yazmaktan çok, problemi tanımlama, doğru araçları yönlendirme, deneme ve ortaya çıkan sistemi iyileştirme tarafına odaklanıyorum.',
-        'Uygulamalar ve küçük web siteleri de yaptım. Çalışmalarımın çoğu merak için başladı ve kendi bilgisayarımda kaldı. Bu site, ürettiklerimi ilk kez düzenli biçimde paylaştığım yer.',
+        'Ben Mehmet. Dört yıldır kendi bilgisayarımda deneyerek öğreniyorum.',
+        '18 yaşındayım. Liseyi bitirdim, şimdi üniversite sınavına hazırlanıyorum. Buradaki projelerin çoğu uzun süre kendi bilgisayarımda kaldı.',
+        'Bir yüzü tanımak için tek kare yeter mi? Bir sesin sahibine benzemesi için ne kadar kayıt gerekir? Bu soruların peşinden gidip kendi modellerimi eğitiyor, sonra nerede yanıldıklarına bakıyorum.',
       ],
       expertise: [
-        { title: 'Görüntü ve modeller', body: 'Computer Vision, yüz analizi ve gerçek zamanlı görüntü pipeline’ları.' },
-        { title: 'Model çalışmaları', body: 'LLM fine-tuning, inference ve model optimizasyonu.' },
-        { title: 'Agentic sistemler', body: 'MCP araç entegrasyonları, coding-agent akışları ve çoklu uzman orkestrasyonu.' },
+        { title: 'Görüntü', body: 'Canlı videoda aynı yüzü farklı karelerde takip ediyorum.' },
+        { title: 'Modeller', body: 'Dil modellerini kendi verime uyarlıyor, daha hızlı çalışmaları için denemeler yapıyorum.' },
+        { title: 'Ajanlar', body: 'Kod yazan ajanları MCP üzerinden araçlara bağlıyor, işi aralarında paylaştırıyorum.' },
       ],
     },
     projectsSection: {
       title: 'Seçili projeler',
-      intro: 'Ses, görüntü ve model sistemlerinden dört çalışma.',
-      inspect: 'İncele',
     },
     projects: {
       'xtts-fine-tuning': {
@@ -98,9 +109,7 @@ export const localeContent = {
       },
     },
     ongoing: {
-      eyebrow: 'Şu anda',
       title: 'Devam eden çalışmalar',
-      intro: 'Şu anda odağımda olan üç çalışma hattı.',
       items: [
         'XTTS-v2 eğitim kodundaki eksikleri kapatıyor; veri hazırlama, checkpoint ve inference akışını daha tekrarlanabilir hâle getiriyorum.',
         'Birden fazla kişinin aynı anda konuştuğu kayıtlarda sesleri ayırıp her konuşmacıyı ayrı anlamlandıran bir katman geliştiriyorum.',
@@ -108,6 +117,7 @@ export const localeContent = {
       ],
     },
     footer: {
+      contactCta: 'Bana yaz',
       identity: 'Ses, görüntü ve donanım sistemleri geliştiriyorum.',
       pages: 'Sayfalar',
       links: 'Bağlantılar',
@@ -117,6 +127,7 @@ export const localeContent = {
     },
     detail: {
       context: 'Seçili çalışma',
+      switchArt: 'Görseli değiştir',
       what: 'Ne yaptım',
       why: 'Neden yaptım',
       result: 'Sonuç',
@@ -149,6 +160,7 @@ export const localeContent = {
       mainNav: 'Main navigation',
       homeLink: 'Mehmet Tüysüz home',
       languageGroup: 'Language selection',
+      darkTheme: 'Dark mode',
       openProject: (title) => `Open details for ${title}`,
       ongoingList: 'Ongoing work list',
       expertiseList: 'Areas of work',
@@ -156,26 +168,24 @@ export const localeContent = {
     nav: { about: 'About', projects: 'Projects', contact: 'Contact' },
     hero: {
       title: 'Mehmet Tüysüz',
-      intro: 'I build systems across AI, real-time perception, and custom hardware.',
-      projectsCta: 'Projects',
+      intro: 'I build AI models that make sense of sound and vision.',
+      projectsCta: 'View projects',
     },
     about: {
       title: 'About',
       intro: [
-        'I’m Mehmet, 18. I recently finished high school and I’m preparing for the university entrance exam. For about four years, I’ve been teaching myself by turning the ideas I’m curious about into working projects.',
-        'I’ve worked on computer vision, LLM fine-tuning, inference, and model optimization. I also connect MCP-based tools with agentic coding workflows. Rather than writing every line alone, I focus on defining the problem, directing the right tools, testing the result, and improving the system.',
-        'I’ve built apps and small websites too. Most of this work began out of curiosity and stayed on my own computer. This is the first site where I’m sharing it in an organized way.',
+        'I’m Mehmet. For four years I’ve been learning by experimenting on my own computer.',
+        'I’m 18. I’ve finished high school and I’m studying for the university entrance exam. Most of these projects lived on my computer for a long time before I shared them here.',
+        'Is one frame enough to recognize a face? How much audio does it take to capture a voice? I train my own models to explore these questions, then look at where they get things wrong.',
       ],
       expertise: [
-        { title: 'Vision and models', body: 'Computer vision, face analysis, and real-time image pipelines.' },
-        { title: 'Model work', body: 'LLM fine-tuning, inference, and model optimization.' },
-        { title: 'Agentic systems', body: 'MCP tool integrations, coding-agent workflows, and multi-specialist orchestration.' },
+        { title: 'Vision', body: 'I track the same face across frames in live video.' },
+        { title: 'Models', body: 'I fine-tune language models on my own data and experiment with faster inference.' },
+        { title: 'Agents', body: 'I connect coding agents to tools through MCP and split the work between them.' },
       ],
     },
     projectsSection: {
       title: 'Selected projects',
-      intro: 'Four studies across speech, vision, and model systems.',
-      inspect: 'View project',
     },
     projects: {
       'xtts-fine-tuning': {
@@ -220,9 +230,7 @@ export const localeContent = {
       },
     },
     ongoing: {
-      eyebrow: 'In progress',
       title: 'Ongoing work',
-      intro: 'Three tracks currently holding my attention.',
       items: [
         'I’m closing gaps in the XTTS-v2 training code and making data preparation, checkpoints, and inference more repeatable.',
         'I’m building a layer that separates overlapping voices in multi-speaker recordings and interprets each speaker independently.',
@@ -230,6 +238,7 @@ export const localeContent = {
       ],
     },
     footer: {
+      contactCta: 'Say hello',
       identity: 'I build systems across speech, vision, and custom hardware.',
       pages: 'Pages',
       links: 'Links',
@@ -239,6 +248,7 @@ export const localeContent = {
     },
     detail: {
       context: 'Selected work',
+      switchArt: 'Switch image',
       what: 'What I built',
       why: 'Why I built it',
       result: 'Result',

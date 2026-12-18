@@ -31,6 +31,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react(), localizedShells(siteUrl)],
     build: {
+      copyPublicDir: false,
       target: 'es2022',
       cssCodeSplit: true,
       sourcemap: false,

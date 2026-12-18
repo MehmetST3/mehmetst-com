@@ -15,6 +15,9 @@ export function SiteFooter({ content }: Readonly<{ content: LocaleContent }>) {
   const locale = content.locale
   return (
     <footer className="site-footer section-shell section-line" id={localeRoutes[locale].hashes.contact} data-line-reveal data-reveal-key="footer-line">
+      <a className="contact" href="mailto:tuysuzsiretmehmet@gmail.com" data-reveal data-reveal-key="contact">
+        {content.footer.contactCta}<ExternalArrow />
+      </a>
       <div className="footer-grid reveal" data-reveal data-reveal-key="footer-grid">
         <section className="footer-identity" aria-labelledby="footer-name">
           <div className="footer-brand"><LogoMark /><h2 id="footer-name">Mehmet Tüysüz</h2></div>

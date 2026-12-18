@@ -1,9 +1,14 @@
 <!doctype html>
-<html lang="tr" style="color-scheme: dark">
+<html lang="tr" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1b1a18" />
+    <script>
+      try {
+        if (localStorage.getItem('wind-theme') === 'light') document.documentElement.dataset.theme = 'light'
+      } catch { /* Keep night mode when storage is blocked. */ }
+    </script>
+    <link rel="preload" href="/fonts/clash-display-500.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="description" content="Mehmet Tüysüz'ün yapay zekâ, görüntü, ses ve özel donanım çalışmalarından seçkiler." />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
@@ -12,12 +17,10 @@
     <meta property="og:image" content="/og-mehmet.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/general-sans-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin />
     <title>Mehmet Tüysüz | Yapay zekâ ve sistemler</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--home-markup--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

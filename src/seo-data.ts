@@ -15,7 +15,7 @@ export type StaticSeoEntry = Readonly<{
   robots: string
 }>
 
-export function staticSeoEntry(locale: Locale, kind: 'home' | 'project', projectId?: ProjectId): StaticSeoEntry {
+function staticSeoEntry(locale: Locale, kind: 'home' | 'project', projectId?: ProjectId): StaticSeoEntry {
   const content = getLocaleContent(locale)
   if (kind === 'project' && projectId) {
     const project = getProject(locale, projectId)

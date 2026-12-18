@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 
 const revealedKeys = new Set<string>()
+// Start just before the viewport edge so the first line isn't blank as it scrolls into view.
+const revealLead = '60px'
 
 export function useReveal() {
   useEffect(() => {
@@ -36,7 +38,7 @@ export function useReveal() {
           observer.unobserve(entry.target)
         })
       },
-      { threshold: 0.12, rootMargin: '0px 0px -7% 0px' },
+      { threshold: 0, rootMargin: `0px 0px ${revealLead} 0px` },
     )
 
     pending.forEach((element) => observer.observe(element))

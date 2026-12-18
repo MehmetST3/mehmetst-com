@@ -9,6 +9,7 @@ export type ProjectId =
 export type SectionId = 'about' | 'projects' | 'ongoing' | 'contact'
 
 export type ProjectMedia = Readonly<{
+  plate: Readonly<{ src: string; width: number; height: number }>
   base: string
   width: number
   height: number
@@ -49,6 +50,7 @@ export type LocaleContent = Readonly<{
     mainNav: string
     homeLink: string
     languageGroup: string
+    darkTheme: string
     openProject: (title: string) => string
     ongoingList: string
     expertiseList: string
@@ -74,17 +76,14 @@ export type LocaleContent = Readonly<{
   }>
   projectsSection: Readonly<{
     title: string
-    intro: string
-    inspect: string
   }>
   projects: Readonly<Record<ProjectId, ProjectCopy>>
   ongoing: Readonly<{
-    eyebrow: string
     title: string
-    intro: string
     items: readonly [string, string, string]
   }>
   footer: Readonly<{
+    contactCta: string
     identity: string
     pages: string
     links: string
@@ -93,6 +92,7 @@ export type LocaleContent = Readonly<{
     copyright: string
   }>
   detail: Readonly<{
+    switchArt: string
     context: string
     what: string
     why: string
