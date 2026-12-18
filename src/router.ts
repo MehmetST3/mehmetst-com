@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
+import { transitionView } from './view-transition'
 import {
   homePath,
   isLocale,
@@ -157,7 +158,7 @@ export function parseModalState(value: unknown): ProjectModalHistoryState | null
   return state as ProjectModalHistoryState
 }
 
-function readLocation(): AppLocation {
+export function readLocation(): AppLocation {
   const url = new URL(window.location.href)
   return {
     pathname: url.pathname,
@@ -206,8 +207,8 @@ export function navigate(to: string, options: NavigateOptions = {}) {
   }
 }
 
-export function useAppLocation(): AppLocation {
-  const [location, setLocation] = useState(readLocation)
+export function useAppLocation(initialLocation?: AppLocation): AppLocation {
+  const [location, setLocation] = useState(() => initialLocation ?? readLocation())
   const currentRef = useRef(location)
 
   useEffect(() => {
@@ -237,6 +238,10 @@ export function useAppLocation(): AppLocation {
   }, [])
 
   return location
+}
+
+export function projectMediaTriggerId(id: ProjectId) {
+  return `project-trigger-${id}-media`
 }
 
 export function openProjectModal(locale: Locale, projectId: ProjectId, triggerId: string) {
@@ -291,15 +296,10 @@ export function useBackgroundRestore(navigationKey: string) {
   }, [navigationKey])
 }
 
-function runLocaleTransition(update: () => void) {
+function runLocaleTransition(locale: Locale, update: () => void) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const transitionDocument = document as Document & {
-    startViewTransition?: (callback: () => void) => { finished: Promise<void> }
-  }
-  if (!reduced && transitionDocument.startViewTransition) {
-    transitionDocument.startViewTransition(() => {
-      flushSync(update)
-    })
+  if (!reduced && typeof document.startViewTransition === 'function') {
+    transitionView(locale, () => flushSync(update))
     return
   }
   if (!reduced) {
@@ -338,7 +338,7 @@ export function switchLocale(targetLocale: Locale, location: AppLocation) {
     targetPath = `/${targetLocale}/${targetLocale === 'tr' ? 'bulunamadi' : 'not-found'}`
   }
 
-  runLocaleTransition(() => navigate(targetPath, { state: targetState, replace: true, scroll: 'preserve' }))
+  runLocaleTransition(targetLocale, () => navigate(targetPath, { state: targetState, replace: true, scroll: 'preserve' }))
 }
 
 export function analyticsDescriptor(route: ParsedRoute): Readonly<{ route: string; path: string }> {
