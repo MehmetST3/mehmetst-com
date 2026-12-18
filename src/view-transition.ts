@@ -1,4 +1,4 @@
-let current: ViewTransition | undefined
+let current: symbol | undefined
 
 // Only the newest snapshot owns the motion styles, including during rapid reversals.
 export function transitionView(kind: 'sky' | 'tr' | 'en', update: () => void) {
@@ -11,13 +11,16 @@ export function transitionView(kind: 'sky' | 'tr' | 'en', update: () => void) {
   root.classList.toggle('capture-sky', kind === 'sky')
   root.classList.toggle('changing-sky', kind === 'sky')
   root.dataset.motion = kind
+  // Commit the held transform before the browser captures the outgoing frame.
+  if (scene) void scene.offsetWidth
+  const owner = Symbol(kind)
+  current = owner
   const transition = document.startViewTransition(() => {
-    root.classList.remove('capture-sky')
+    if (current === owner) root.classList.remove('capture-sky')
     update()
   })
-  current = transition
   const release = () => {
-    if (current !== transition) return
+    if (current !== owner) return
     current = undefined
     delete root.dataset.motion
     root.classList.remove('changing-sky', 'capture-sky')
