@@ -58,6 +58,71 @@ describe('localized portfolio application', () => {
     expect(screen.getByRole('radiogroup')).toBeVisible()
   })
 
+  it.each([['/tr', 'Seçili projeler'], ['/en', 'Selected projects']])('leads with work after the hero on %s', (path, name) => {
+    renderAt(path)
+    const gallery = screen.getByRole('region', { name })
+    expect(screen.getAllByRole('region')[1]).toBe(gallery)
+    expect(within(gallery).getAllByRole('article')).toHaveLength(4)
+  })
+
+  it('updates the artwork when a project is selected without opening its detail', async () => {
+    renderAt('/tr')
+    const project = screen.getAllByRole('article')[1]!
+    const select = within(project).getByRole('button')
+    const summary = document.getElementById(select.getAttribute('aria-controls')!)
+    expect(summary).toHaveAttribute('aria-hidden', 'true')
+    await userEvent.click(select)
+    expect(summary).toHaveAttribute('aria-hidden', 'false')
+    expect(select).toHaveAttribute('aria-pressed', 'true')
+    expect(within(project).getByRole('img')).toHaveAttribute('src', '/images/plate-1.webp')
+    expect(screen.queryByRole('dialog')).toBeNull()
+    await userEvent.click(select)
+    expect(await screen.findByRole('dialog')).toBeVisible()
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    expect(screen.getAllByRole('article')[1]).toBe(project)
+    expect(select).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('switches between the default night sky and daylight', async () => {
+    renderAt('/tr')
+    const toggle = screen.getByRole('button', { name: 'Koyu tema' })
+    expect(toggle).toHaveAttribute('aria-pressed', 'true')
+    await userEvent.click(toggle)
+    expect(document.documentElement.dataset.theme).toBe('light')
+    expect(toggle).toHaveAttribute('aria-pressed', 'false')
+    await userEvent.click(toggle)
+    expect(document.documentElement.dataset.theme).toBe('dark')
+  })
+
+  it('accepts a second theme click while the previous wave is still running', () => {
+    const transition = vi.fn((update: () => void) => {
+      update()
+      return { finished: Promise.resolve() }
+    })
+    Object.defineProperty(document, 'startViewTransition', { configurable: true, value: transition })
+    renderAt('/tr')
+    const toggle = screen.getByRole('button', { name: 'Koyu tema' })
+    fireEvent.click(toggle)
+    fireEvent.click(toggle)
+    expect(toggle).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('animates the theme switch unless reduced motion is requested', async () => {
+    const transition = vi.fn((update: () => void) => {
+      update()
+      return { finished: Promise.resolve() }
+    })
+    Object.defineProperty(document, 'startViewTransition', { configurable: true, value: transition })
+    renderAt('/tr')
+    const toggle = screen.getByRole('button', { name: 'Koyu tema' })
+    await userEvent.click(toggle)
+    expect(transition).toHaveBeenCalledOnce()
+    setReducedMotion(true)
+    await userEvent.click(toggle)
+    expect(transition).toHaveBeenCalledOnce()
+  })
+
   it('normalizes the root and legacy project URL without losing the page', async () => {
     renderAt('/')
     await waitFor(() => expect(window.location.pathname).toBe('/tr'))
@@ -80,6 +145,20 @@ describe('localized portfolio application', () => {
   ] as const)('renders locale-aware unknown routes', (path, title) => {
     renderAt(path)
     expect(screen.getByRole('heading', { level: 1, name: title })).toBeVisible()
+  })
+
+  it('shows the project summary and switches artwork without losing the case study', async () => {
+    const { user } = await openFaceModal()
+    const panel = within(screen.getByRole('dialog'))
+    expect(panel.getByText(/Tek kare kararları yerine/)).toBeVisible()
+    const switcher = panel.getByRole('button', { name: 'Görseli değiştir' })
+    await user.click(switcher)
+    expect(switcher).toHaveAttribute('aria-pressed', 'true')
+    expect(panel.getByRole('img').getAttribute('src')).toContain('vision-tracking')
+    await user.click(switcher)
+    expect(panel.getByRole('img')).toHaveAttribute('src', '/images/plate-1.webp')
+    await user.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   })
 
   async function openFaceModal() {
