@@ -212,7 +212,7 @@ li { padding: 24px 0; border-top: 1px solid var(--rule); }
   :root[data-motion]::view-transition-image-pair(*),
   :root[data-motion]::view-transition-old(*),
   :root[data-motion]::view-transition-new(*) { pointer-events: none; }
-  :root[data-motion] .landscape { transform: var(--held-scene, none); transition: none; animation-play-state: paused; }
+  :root[data-motion] .landscape, :root[data-motion] .poster h1 em { animation-play-state: paused; }
   :root[data-motion='en'] { --travel: 24px; }
   :root[data-motion='tr'] { --travel: -24px; }
   /* Move only translated copy; leave the photograph and the name in register. */
@@ -261,7 +261,6 @@ li { padding: 24px 0; border-top: 1px solid var(--rule); }
   a, button { transition: color 180ms ease, transform 160ms var(--ease); }
   .ground span { transition: background-color 240ms ease, color 240ms ease; }
   a:active, button:active { transform: scale(.97); }
-  .landscape { transform: translateX(var(--drift, 0)); transition: transform 720ms var(--ease); }
   .landscape { animation: settle 1100ms var(--ease) backwards; }
   .ground, .header-inner, [data-reveal].is-visible { animation: rise 560ms var(--ease) backwards; }
   .poster em { animation: lift-title 780ms var(--ease) backwards; }

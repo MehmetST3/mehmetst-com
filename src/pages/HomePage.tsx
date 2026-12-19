@@ -19,21 +19,10 @@ function Arrow() {
   )
 }
 
-// Keep both extremes inside the landscape's overscan to avoid exposing its edges.
-const maxDriftPercent = 0.8
-
 function WindPoster({ content }: Copy) {
   const { locale, hero } = content
   return (
-    <section className="poster" aria-labelledby="hero-title"
-      onPointerMove={({ currentTarget, clientX, pointerType }) => {
-        if (pointerType === 'mouse') {
-          const position = 2 * clientX / window.innerWidth - 1
-          currentTarget.style.setProperty('--drift', `${position * maxDriftPercent}%`)
-        }
-      }}
-      onPointerLeave={({ currentTarget }) => currentTarget.style.removeProperty('--drift')}
-    >
+    <section className="poster" aria-labelledby="hero-title">
       <div className="landscape">
         <div className="sky">
           <h1 id="hero-title"><span>{hero.title.split(' ').map((word, index) => (

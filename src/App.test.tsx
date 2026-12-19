@@ -106,6 +106,15 @@ describe('localized portfolio application', () => {
     expect(document.documentElement.dataset.theme).toBe('dark')
   })
 
+  it('does not queue pointer drift behind the theme reveal', () => {
+    renderAt('/tr')
+    const poster = screen.getAllByRole('region')[0]!
+    const move = new MouseEvent('pointermove', { bubbles: true, clientX: 30 })
+    Object.defineProperty(move, 'pointerType', { value: 'mouse' })
+    poster.dispatchEvent(move)
+    expect(poster.style.getPropertyValue('--drift')).toBe('')
+  })
+
   it('accepts a second theme click while the previous wave is still running', () => {
     const transition = vi.fn((update: () => void) => {
       update()
